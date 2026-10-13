@@ -1,60 +1,36 @@
-## 🏆 Competition Overview
+# Loan approval prediction: logistic regression vs neural network (PyTorch)
 
-Welcome to the **2024 Kaggle Playground Series**! This exciting competition offers an approachable yet challenging dataset designed to help the community practice and refine their machine learning skills. A new competition is anticipated each month, bringing fresh opportunities to learn and compete.
+Kaggle Playground Series S4E10: predict whether a loan application is approved from the
+applicant's profile (income, employment, loan grade, amount, interest rate, credit history).
+Both models are written in PyTorch so that they share the same training loop.
 
-### 🎯 The Goal
-The objective for this competition is to **predict whether an applicant is approved for a loan** based on the features provided in the dataset.
+## Approach
 
----
+- **Preprocessing:** outlier removal with the interquartile rule, encoding of the loan grade and
+  categorical columns, normalisation.
+- **Imbalance:** approved loans are the minority class; the training set is rebalanced by
+  sampling and the loss is weighted (`BCEWithLogitsLoss` with `pos_weight`).
+- **Models:** a logistic regression and a multilayer perceptron (128 → 64 → 1, ReLU, dropout 0.3),
+  trained with Adam and L2 regularisation; a small learning-rate search for the MLP.
 
-## 🚀 My Approach
+## Results
 
-To tackle this challenge, I implemented and experimented with **two different models**:
+| Model | Best ROC AUC (training data) |
+|---|---:|
+| Logistic regression | 0.895 |
+| MLP | 0.939 |
 
-### 1️⃣ **Logistic Regression**
-- **Why**: A simple yet effective baseline for binary classification problems.
-- **Implementation**:
-  - Preprocessed the dataset to handle missing values and normalize features.
-  - Evaluated using metrics such as ROC-AUC and accuracy.
+The MLP captures non-linear effects the logistic regression misses. These AUCs are measured on
+the training data: the notebook has no held-out validation set, so they overstate the true
+performance. A stratified validation split, and the Kaggle leaderboard score, are the next step
+before drawing a firmer conclusion.
 
-### 2️⃣ **Neural Network**
-- **Why**: To explore the potential of deep learning for capturing complex patterns in the data.
-- **Architecture**:
-  - Input layer matching the feature dimensions.
-  - Hidden layers with ReLU activations and dropout for regularization.
-  - Output layer with a sigmoid activation for binary classification.
-- **Training**:
-  - Optimizer: Adam
-  - Loss Function: Binary Crossentropy
-  - Early stopping to prevent overfitting.
+## Run
 
----
+```bash
+pip install torch pandas numpy scikit-learn matplotlib seaborn
+jupyter notebook "Loan Approval Kaggle/Projet/Projet_IA_Python.ipynb"
+```
 
-## 📊 Results
-
-- Logistic Regression provided a **strong baseline** with consistent performance.
-- The Neural Network **outperformed the baseline**, capturing more complex patterns in the data.
-
-Both approaches demonstrated their strengths, and the project highlights the importance of model selection and tuning for different datasets.
-
----
-
-## 🛠️ Tools and Libraries
-
-- **Python**
-- **Pytorch**
-- **Pandas & NumPy**: Data manipulation and analysis.
-- **Matplotlib & Seaborn**: Visualization of data distributions and results.
-
----
-
-## 🤔 Reflections
-
-This competition was a fantastic opportunity to:
-- Practice preprocessing and feature engineering.
-- Compare traditional machine learning with neural network approaches.
-- Understand the trade-offs between model complexity and interpretability.
-
----
-
-If you're interested in discussing my approach or collaborating on similar projects, feel free to reach out! 😊
+Data: [Kaggle Playground Series S4E10](https://www.kaggle.com/competitions/playground-series-s4e10),
+not included. Course project, Bachelor's degree in AI (January 2025); notebook in French.
