@@ -25,7 +25,6 @@ from torch import nn
 # In[5]:
 
 
-
 df = pd.read_csv('/home/m1000/Bureau/playground-series-s4e10/train.csv')
 
 del df['id']
@@ -149,21 +148,10 @@ for i, (col, color) in enumerate(zip(numerical_cols, palette), 1):
 plt.show()
 
 
-# ## Pre-processing
-
-# ##### 1) Supression des outliers
-
 # In[21]:
 
 
 def outliers_iqr(df, cols, factor=1.5):
-    """
-    Limite les outliers à des seuils basés sur la méthode IQR.
-    :param df: DataFrame original
-    :param cols: Liste des colonnes numériques où appliquer la méthode
-    :param factor: Multiplicateur pour définir les limites (par défaut 1.5)
-    :return: DataFrame avec les outliers plafonnés
-    """
     capped_df = df.copy() 
     for col in cols:
         Q1 = capped_df[col].quantile(0.25)
@@ -176,10 +164,8 @@ def outliers_iqr(df, cols, factor=1.5):
     return capped_df
 
     
-# Supposons que df est votre DataFrame original et numerical_cols vos colonnes numériques
 df = outliers_iqr(df, numerical_cols, factor=3.0)
 
-#fonction qui servira à afficher les nouveaux boxplots sans les outliers
 def boxplotNum(dataframe, cols):
     plt.figure(figsize=(15, len(cols) * 3))
     for i, col in enumerate(cols, 1):
@@ -189,8 +175,6 @@ def boxplotNum(dataframe, cols):
     plt.tight_layout()
     plt.show()
 
-
-# ##### 2)Encodage et Min-Max Normalisation
 
 # In[23]:
 
@@ -263,8 +247,6 @@ y_balanced = y[balanced_indices]
 boxplotNum(df, numerical_cols)
 
 
-# ##### exemple avant/après équilibrage
-
 # In[31]:
 
 
@@ -312,10 +294,6 @@ pos_count = class_counts[1] if len(class_counts) > 1 else 1
 pos_weight = torch.tensor([neg_count / (pos_count + 1e-8)], dtype=torch.float32)
 
 
-# ### Pipeline et implémentation des modèles
-
-# ##### Définitions des deux modèles 
-
 # In[37]:
 
 
@@ -345,8 +323,6 @@ class LogisticRegressionModel(nn.Module):
     def forward(self, x):
         return self.linear(x)
 
-
-# ##### Métriques AUC/ROC et accuracy
 
 # In[39]:
 
@@ -381,8 +357,6 @@ def compute_roc_auc(y_true, y_score):
         auc += (fpr_vals[i]-fpr_vals[i-1])*(tpr_vals[i]+tpr_vals[i-1])/2.0
     return auc
 
-
-# ##### Entrainement
 
 # In[41]:
 
@@ -479,7 +453,6 @@ plt.legend()
 plt.show()
 
 
-
 # In[47]:
 
 
@@ -497,10 +470,7 @@ for lr_test in [1e-2, 1e-3, 1e-4]:
 print(f"Meilleur LR trouvé : {best_lr} avec AUC = {best_lr_auc}")
 
 
-# ### Kaggle Soumission
-
 # In[49]:
-
 
 
 df_test = pd.read_csv('/home/m1000/Bureau/playground-series-s4e10/test.csv')
