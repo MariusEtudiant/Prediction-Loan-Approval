@@ -10,7 +10,7 @@ Both models are written in PyTorch so that they share the same training loop.
   categorical columns, normalisation.
 - **Imbalance:** approved loans are the minority class; the training set is rebalanced by
   sampling and the loss is weighted (`BCEWithLogitsLoss` with `pos_weight`).
-- **Models:** a logistic regression and a multilayer perceptron (128 → 64 → 1, ReLU, dropout 0.3),
+- **Models:** a logistic regression and a multilayer perceptron (layers of 128, 64 and 1 units, ReLU, dropout 0.3),
   trained with Adam and L2 regularisation; a small learning-rate search for the MLP.
 
 ## Results
